@@ -42,7 +42,7 @@
     }
     .qr-section {
       text-align: center;
-      margin: 32px 0 48px;
+      margin: 32px 0 68px;
     }
     .qr-section img {
       width: 220px;
@@ -59,22 +59,59 @@
     }
 
     /* Install button – floating style */
-    #install-btn {
+    .feature-btn {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
       z-index: 100;
+      bottom: 24px;
+      right: 14px;
+      display: flex;              /* ← key change */
+      flex-direction: row;        /* default = row anyway */
+      gap: 12px;                  /* space between buttons */
+      align-items: center;
+    }
+
+    #card-btn {
+      display: none;
+      background: #0066ff;
+      color: white;
       padding: 12px 24px;
       font-size: 1rem;
       font-weight: bold;
-      background: #0066ff;
-      color: white;
       border: none;
       border-radius: 50px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.5);
       cursor: pointer;
       transition: all 0.2s;
     }
+
+    #vip-btn {
+      background: #0066ff;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    #install-btn {
+      background: #0066ff;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    #vip-btn:hover,
+    #card-btn:hover,
     #install-btn:hover {
       background: #3385ff;
       transform: translateY(-2px);
@@ -98,20 +135,64 @@
 </head>
 <body>
 
-  <h1>Wilgat Digital Name Card</h1>
+  <h1>Soloman Hong<br/>Digital Name Card</h1>
 
-  <div class="card-container">
-    <img src="namecard.png" alt="Name Card"/>
+  <!-- Main content wrapper – we will hide/show this -->
+  <div id="main-content">
+    <div class="card-container">
+      <img src="namecard.png" alt="Name Card"/>
+      <img src="namecard2.png" alt="Name Card"/>
+    </div>
+
+    <div class="qr-section">
+      <img src="qr.png" alt="QR Code to this page"/>
+      <p>Scan to open this page</p>
+    </div>
   </div>
 
-  <div class="qr-section">
-    <img src="qr.png" alt="QR Code to this page"/>
-    <p>Scan to open this page</p>
-  </div>
-  
-  <button id="install-btn">Install App</button>
+  <!-- VIP content – hidden by default -->
+  <div id="vip-content" style="display: none; width: 100%; max-width: 800px; margin: 0 auto; padding: 40px 24px; text-align: center; background: #111; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.6);">
+    <h2 style="margin: 0 0 32px; font-size: 1.8rem; color: #fff;">VIP Partner – Exclusive Offer</h2>
 
-  <!-- PWA install handling -->
+    <div style="max-width: 500px; margin: 0 auto 40px; background: #1a1a1a; padding: 32px 24px; border-radius: 12px; border: 1px solid #333;">
+      <div style="margin-bottom: 24px;">
+        <h3 style="margin: 0 0 12px; font-size: 1.5rem; color: #00ccff; letter-spacing: 0.5px;">
+          THE WHITE HOUSE
+        </h3>
+        <p style="margin: 0; font-size: 1.1rem; color: #ddd; line-height: 1.5;">
+          Shop 7, G/F, Victor Court<br>
+          14-28 Wang On Road<br>
+          Fortress Hill, Hong Kong
+        </p>
+      </div>
+
+      <div style="padding: 20px; background: rgba(0, 204, 255, 0.08); border-radius: 12px; border: 1px dashed #00ccff;">
+        <p style="margin: 0; font-size: 1.4rem; font-weight: bold; color: #00ccff;">
+          Exclusive VIP Discount
+        </p>
+        <p style="margin: 12px 0 0; font-size: 2.2rem; font-weight: 800; color: #fff;">
+          10% OFF
+        </p>
+        <p style="margin: 8px 0 0; font-size: 1rem; color: #aaa;">
+          on all regular-priced items
+        </p>
+      </div>
+    </div>
+
+    <p style="margin: 32px 0 0; font-size: 1rem; color: #888;">
+      Present this digital card or mention “VIP Digital Name Card” at checkout to enjoy the discount.<br>
+      Offer valid until further notice. Terms apply.
+    </p>
+  </div>
+
+  <!-- Floating buttons -->
+  <div class="feature-btn">
+    <button id="card-btn">Card</button>
+    <button id="vip-btn">VIP</button>
+    <button id="install-btn">Save</button>
+  </div>
+
+  <!-- PWA install handling (unchanged) -->
   <script>
     let deferredPrompt = null;
     const installBtn = document.getElementById('install-btn');
@@ -119,12 +200,12 @@
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      installBtn.style.display = 'block';   // make sure it's visible
+      installBtn.style.display = 'block';
     });
 
     installBtn.addEventListener('click', async () => {
       if (!deferredPrompt) {
-        alert("Install prompt not available.\n\nTry:\n• Chrome/Edge → menu → Install\n• iPhone → Share Button (below)\n• Mobile → Add to Home Screen");
+        alert("Install prompt not available.\n\nTry:\n• Chrome/Edge → menu → Install\n• iPhone → Share Button\n• Mobile → Add to Home Screen");
         return;
       }
       deferredPrompt.prompt();
@@ -139,11 +220,34 @@
       console.log('PWA was installed');
     });
 
-    // Show button if already possible
     installBtn.style.display = 'block';
   </script>
 
-  <!-- Service Worker -->
+  <!-- NEW: VIP ↔ Card toggle logic -->
+  <script>
+    const mainContent  = document.getElementById('main-content');
+    const vipContent   = document.getElementById('vip-content');
+    const vipBtn       = document.getElementById('vip-btn');
+    const cardBtn      = document.getElementById('card-btn');
+
+    // Go to VIP view
+    vipBtn.addEventListener('click', () => {
+      mainContent.style.display = 'none';
+      vipContent.style.display  = 'block';
+      vipBtn.style.display      = 'none';
+      cardBtn.style.display     = 'inline-block';   // or just '' to use CSS default
+    });
+
+    // Go back to Card view
+    cardBtn.addEventListener('click', () => {
+      mainContent.style.display = 'block';
+      vipContent.style.display  = 'none';
+      cardBtn.style.display     = 'none';
+      vipBtn.style.display      = 'inline-block';
+    });
+  </script>
+
+  <!-- Service Worker (unchanged) -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
